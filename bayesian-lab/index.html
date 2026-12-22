@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bayesian Laboratory</title><style>
 *{box-sizing:border-box}body{font:16px system-ui;background:#f1f5f9;color:#172b40;max-width:760px;margin:auto;padding:20px}a{color:#075985}section{background:white;border-radius:16px;padding:20px;margin:16px 0}h1{margin-bottom:4px}p{line-height:1.5}button{font:inherit;padding:12px;border:1px solid #94a3b8;border-radius:9px;background:white;color:#172b40;cursor:pointer}button.active{background:#075985;color:white}label{display:block;margin:16px 0 4px}input[type=range]{width:100%;accent-color:#087f8c}output{float:right;font-weight:bold}.metrics{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.big{font-size:2rem;font-weight:bold;color:#087f8c}small{color:#475569}svg{width:100%;height:auto;display:block}svg text{fill:#172b40;font-family:system-ui} [hidden]{display:none!important}.formula{background:#e8f2f5;padding:12px;border-radius:8px;overflow-wrap:anywhere}button:focus-visible,input:focus-visible{outline:3px solid #d97706}</style>
-<a href="../">← Personal Apps</a><h1>Bayesian Laboratory</h1><p>From prior belief to posterior belief · v0.3.0</p>
+<a href="../">← Personal Apps</a><h1>Bayesian Laboratory</h1><p>From prior belief to posterior belief · v0.3.1</p>
 <nav aria-label="Calculator mode"><button id="classicOpen" class="active" aria-pressed="true">Classic Bayes</button> <button id="betaOpen" aria-pressed="false">Beta learning &amp; uncertainty</button></nav>
 <section id="classicPanel"><button id="prob" class="active" aria-pressed="true">Probability</button> <button id="odds" aria-pressed="false">Odds</button> <button id="counts" aria-pressed="false">Observed evidence</button><div class="metrics" style="margin-top:20px"><div><small>Prior probability</small><div class="big" id="prior"></div></div><div><small>Posterior probability</small><div class="big" id="posterior" aria-live="polite"></div><small id="delta"></small></div></div>
 <label for="p">Prior probability P(H) <output id="pv"></output></label><input id="p" type="range" min="1" max="99" step="0.1" value="20">
@@ -16,7 +16,7 @@
 <h2>Beta conjugate learning</h2><p>Model three uncertain probabilities independently. Each row starts with Beta(α, β); successes add to α, failures add to β. For the base rate, successes mean H is true. For likelihood rows, successes mean E is present within the indicated hypothesis group.</p>
 <div class="beta-scroll"><table><thead><tr><th>Parameter</th><th>α prior</th><th>β prior</th><th>Successes</th><th>Failures</th></tr></thead><tbody id="betaRows"></tbody></table></div>
 <p><small>Use separate, representative base-rate observations; conditional likelihood counts may come from stratified data. Avoid counting the same evidence batch twice.</small></p>
-<button id="betaLaplace">Uniform priors (1,1)</button> <button id="betaJeffreys">Jeffreys (0.5,0.5)</button>
+<fieldset style="border:1px solid #dbe4eb;border-radius:9px;margin:12px 0;padding:12px"><legend>Hypothesis prior belief</legend><button type="button" id="betaPessimist">Pessimist · 20%</button> <button type="button" id="betaNeutral">Neutral · 50%</button> <button type="button" id="betaOptimist">Optimist · 80%</button><p><small>These presets replace only the base-rate prior (including any previously learned base-rate parameters). Each has α + β = 10. Likelihoods and pending counts are unchanged. Neutral is a centred prior, not a uniform prior.</small></p></fieldset><button id="betaLaplace">Uniform priors (1,1)</button> <button id="betaJeffreys">Jeffreys (0.5,0.5)</button>
 <p><button id="betaApply">Apply batch as next prior</button> <button id="betaReset">Reset example</button></p>
 <p id="betaError" role="alert"></p>
 <details><summary>Applied evidence batches</summary><p id="betaHistory">No batches applied.</p></details>
@@ -56,4 +56,15 @@ if(Number.isFinite(lr)&&lr>0&&q>0&&q<1&&Math.abs(logit(q))<=5&&Math.abs(Math.log
 function switchMode(m){if(m===mode)return;if(mode!=='counts'&&m!=='counts'){originalSwitchMode(m);$('countsInputs').hidden=true;return}mode=m;['prob','odds','counts'].forEach(k=>{$(k).classList.toggle('active',k===m);$(k).setAttribute('aria-pressed',String(k===m));$(k+'Inputs').hidden=k!==m});render()}
 ['ct','cf','nt','nf','alpha'].forEach(k=>$(k).oninput=render);$('counts').onclick=()=>switchMode('counts');[['raw',0],['jeff',.5],['laplace',1]].forEach(([k,v])=>$(k).onclick=()=>{$('alpha').value=v;render()});
 ['p','a','b','l'].forEach(k=>$(k).oninput=render);$('prob').onclick=()=>switchMode('prob');$('odds').onclick=()=>switchMode('odds');$('reset').onclick=()=>{$('p').value=20;$('a').value=80;$('b').value=10;$('l').value=Math.log10(8);['ct','cf','nt','nf','alpha'].forEach((k,i)=>$(k).value=[8,0,2,10,1][i]);render()};render();
-</script><script src="beta-ui.js?v=0.3.0"></script></html>
+</script><script src="beta-ui.js?v=0.3.0"></script><script>
+(function(){
+ const presets=[['betaPessimist',2,8],['betaNeutral',5,5],['betaOptimist',8,2]];
+ presets.forEach(([id,a,b])=>{
+  document.getElementById(id).onclick=()=>{
+   document.getElementById('beta00').value=a;
+   document.getElementById('beta01').value=b;
+   document.getElementById('betaRows').dispatchEvent(new Event('input',{bubbles:true}));
+  };
+ });
+})();
+</script></html>
