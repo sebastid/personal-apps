@@ -1,0 +1,22 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const context=vm.createContext({console,setTimeout,clearTimeout,setInterval,clearInterval,performance,structuredClone,TextDecoder,TextEncoder});
+vm.runInContext(scripts[0],context);
+vm.runInContext(scripts[1],context);
+const spec=JSON.parse(scripts[2]);
+(async()=>{
+ const vega=context.vega;
+ const view=new vega.View(vega.parse(spec,null,{ast:true}),{expr:vega.expressionInterpreter,renderer:'none'});
+ await view.runAsync();
+ assert.ok(Math.abs(view.signal('alpha')-7/3)<1e-10);
+ assert.ok(Math.abs(view.signal('beta')-11/3)<1e-10);
+ await view.signal('setting','Laplace').runAsync();
+ assert.equal(view.signal('alpha'),1);
+ assert.equal(view.signal('beta'),1);
+ await view.signal('setting','Optimistic').signal('lowerIsBetter',true).runAsync();
+ assert.equal(view.signal('alpha'),2);
+ assert.equal(view.signal('beta'),4);
+ view.finalize();
+ console.log('Embedded Vega signal tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
