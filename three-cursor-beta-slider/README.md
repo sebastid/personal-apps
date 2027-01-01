@@ -1,10 +1,12 @@
 # Three-cursor beta slider
 
-**Version 0.2.1**
+**Version 0.3.0**
 
 ## Forecasting
 
-Version 0.2.1 displays forecast values and percentage probabilities to two decimal places. Forecast values retain the slider's units.
+Version 0.3.0 adds an orange budget baseline to the chart. Drag the line horizontally to update the budget and live probability of exceeding it. The numeric input also supports thresholds outside the chart range, where the line is hidden.
+
+Version 0.3.0 displays forecast values and percentage probabilities to two decimal places. Forecast values retain the slider's units.
 
 The forecast panel displays P50, P80 and P90 in the same units as the slider. Enter a budget or threshold to calculate the probability of exceeding it. Results update as the distribution changes. A threshold below the minimum gives 100% exceedance, and one at or above the maximum gives 0%.
 
