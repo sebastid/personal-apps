@@ -28,7 +28,7 @@ input[type=checkbox]{width:24px;height:24px;margin:10px 0;accent-color:#0b4f8a}
 #forecast .note{font-size:14px;color:#475569}
 
 </style></head><body><main>
-<h1>Three-cursor beta slider</h1><p class="version-badge">Version 0.2.0</p>
+<h1>Three-cursor beta slider</h1><p class="version-badge">Version 0.2.1</p>
 <div id="chart"></div><div id="ctl"></div>
 <div id="dim">
 <label for="dimTitle">Dimension and unit<input id="dimTitle" type="text" maxlength="40"></label>
@@ -41,9 +41,9 @@ input[type=checkbox]{width:24px;height:24px;margin:10px 0;accent-color:#0b4f8a}
 <h2 id="forecastTitle">Forecast percentiles</h2>
 <p class="note">P80 is the value at or below which 80% of the modelled outcomes fall.</p>
 <div id="percentileCards">
-<div>P50 · Median<strong id="p50">—</strong></div>
-<div>P80 · 80th percentile<strong id="p80">—</strong></div>
-<div>P90 · 90th percentile<strong id="p90">—</strong></div>
+<div>P50 · 50.00% · Median<strong id="p50">—</strong></div>
+<div>P80 · 80.00%<strong id="p80">—</strong></div>
+<div>P90 · 90.00%<strong id="p90">—</strong></div>
 </div>
 <label for="budget">Budget or threshold<input id="budget" type="number" step="any" value="24"></label>
 <p>Probability of exceeding the threshold<strong id="overrunValue">—</strong></p>
@@ -140,7 +140,7 @@ $('dim').addEventListener('input',()=>{
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:state()}));
 hot?.ready?hot.ready(start):start(hot?.data);
 
-const formatValue=n=>new Intl.NumberFormat(undefined,{maximumSignificantDigits:6}).format(n);
+const formatValue=n=>new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 function updateForecast(){
   const min=view.signal('vMin'),max=view.signal('vMax'),a=view.signal('alpha'),b=view.signal('beta');
   if(!(max>min&&a>0&&b>0)) return;
@@ -151,7 +151,7 @@ function updateForecast(){
     return;
   }
   const probability=BetaMath.exceedance(budget,min,max,a,b);
-  $('overrunValue').textContent=(probability*100).toFixed(1)+'%';
+  $('overrunValue').textContent=(probability*100).toFixed(2)+'%';
 }
 let forecastFrame=0;
 function queueForecast(){
