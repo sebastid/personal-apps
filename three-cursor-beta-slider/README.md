@@ -1,5 +1,14 @@
 # Three-cursor beta slider
 
+**Version 0.2.0**
+
+## Forecasting
+
+The forecast panel displays P50, P80 and P90 in the same units as the slider. Enter a budget or threshold to calculate the probability of exceeding it. Results update as the distribution changes. A threshold below the minimum gives 100% exceedance, and one at or above the maximum gives 0%.
+
+Percentiles use numerical inversion of the regularized incomplete beta function. Exceedance uses the complementary beta distribution to reduce cancellation. Results are conditional on the selected distribution and its hard bounds. They do not include unmodelled risks or dependencies.
+
+
 A standalone app that turns a three-point estimate (minimum, most likely, maximum) into a beta probability distribution. You drag three cursors along one dimension slider and the curve above redraws immediately. The total area under the curve is always 1.
 
 ## Running it
@@ -80,6 +89,10 @@ The running chart is available in the browser console as `view`. For example, `v
 - Vega 5.33.1, embedded
 - Vega's expression interpreter, embedded, so the page does not need `eval` and can run under a strict content security policy. Inline scripts must still be allowed.
 
-## Testing so far
+## Validation
+
+Run `node test-beta.cjs` and `node test-vega.cjs` from this folder. These check beta identities, quantiles, threshold boundaries and embedded Vega signals. The numerical implementation was also compared against SciPy on 343 parameter combinations.
+
+## Earlier browser testing
 
 Checked in headless Chromium: mouse dragging (on the chart spec), touch dragging at phone size (simulated), changing the slider range, and running with network access and `eval` blocked. Not yet checked in Firefox, in Safari or on a physical phone.
