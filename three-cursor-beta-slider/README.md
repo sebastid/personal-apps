@@ -1,12 +1,12 @@
 # Three-cursor beta slider
 
-**Version 0.3.0**
+**Version 0.4.0**
 
 ## Forecasting
 
 Version 0.3.0 adds an orange budget baseline to the chart. Drag the line horizontally to update the budget and live probability of exceeding it. The numeric input also supports thresholds outside the chart range, where the line is hidden.
 
-Version 0.3.0 displays forecast values and percentage probabilities to two decimal places. Forecast values retain the slider's units.
+Version 0.4.0 displays forecast values and percentage probabilities to two decimal places. Forecast values retain the slider's units.
 
 The forecast panel displays P50, P80 and P90 in the same units as the slider. Enter a budget or threshold to calculate the probability of exceeding it. Results update as the distribution changes. A threshold below the minimum gives 100% exceedance, and one at or above the maximum gives 0%.
 
@@ -31,7 +31,7 @@ Open `index.html` in a modern browser. There is nothing to install, no server an
 |---|---|---|
 | Minimum, most likely and maximum cursors | Set the three estimates | 12, 18, 30 (examples) |
 | Concentration | Sets α + β: how tightly values cluster. Range 0.1 to 30. Applies to "My values" only | 6 |
-| Setting | Uses your own values or one of five presets | My values |
+| Setting | Uses your own values or one of six presets | My values |
 | Lower is better | Swaps the optimistic and pessimistic shapes, for cost, time or risk | Off |
 | Dimension and unit | Labels the axis | Dimension |
 | Slider from, Slider to | Set the ends of the slider | 0, 40 |
@@ -40,6 +40,8 @@ Open `index.html` in a modern browser. There is nothing to install, no server an
 If a new slider range would leave a cursor outside it, all three cursors move to the same relative positions in the new range.
 
 ## Presets
+
+PERT uses the three cursors with the standard concentration of 6. The concentration slider appears only under My values, where it can be adjusted from 0.1 to 30. Dragging the most likely cursor keeps PERT selected.
 
 Presets use your minimum and maximum but ignore the most likely cursor. Dragging that cursor returns you to "My values".
 
