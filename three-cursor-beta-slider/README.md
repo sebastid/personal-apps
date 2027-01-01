@@ -4,6 +4,8 @@
 
 ## Forecasting
 
+Version 0.2.1 displays forecast values and percentage probabilities to two decimal places. Forecast values retain the slider's units.
+
 The forecast panel displays P50, P80 and P90 in the same units as the slider. Enter a budget or threshold to calculate the probability of exceeding it. Results update as the distribution changes. A threshold below the minimum gives 100% exceedance, and one at or above the maximum gives 0%.
 
 Percentiles use numerical inversion of the regularized incomplete beta function. Exceedance uses the complementary beta distribution to reduce cancellation. Results are conditional on the selected distribution and its hard bounds. They do not include unmodelled risks or dependencies.
