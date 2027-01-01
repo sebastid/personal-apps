@@ -1,6 +1,6 @@
 # Three-cursor beta slider
 
-**Version 0.2.0**
+**Version 0.2.1**
 
 ## Forecasting
 
